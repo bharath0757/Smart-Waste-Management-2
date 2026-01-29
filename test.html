@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Check</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Testing React App Issues</h1>
+    
+    <h2>1. Check Console Errors</h2>
+    <p>Press F12 → Console tab → Look for RED errors</p>
+    <button onclick="checkConsoleErrors()">Show Console Errors</button>
+    
+    <h2>2. Check if React Mounted</h2>
+    <div id="test"></div>
+    <script>
+        // Simple React test
+        function checkConsoleErrors() {
+            alert('Open F12 and look at the Console tab for red errors!\n\nCommon issues:\n1. Module not found errors\n2. API fetch errors\n3. Component rendering errors');
+        }
+        
+        // Check if root exists
+        const root = document.getElementById('root');
+        if (root) {
+            document.getElementById('test').innerHTML += '<p style="color: green;">✅ Root element exists</p>';
+        } else {
+            document.getElementById('test').innerHTML += '<p style="color: red;">❌ Root element not found!</p>';
+        }
+    </script>
+    
+    <h2>3. Try Direct React App</h2>
+    <button onclick="window.location.href='http://localhost:5178'">Open React App</button>
+    
+    <h2>4. Check Network Tab</h2>
+    <p>Press F12 → Network tab → Refresh page</p>
+    <p>Look for failed requests (red ones)</p>
+    
+    <h2>5. Hard Refresh</h2>
+    <button onclick="location.href=location.href + '?v=' + Date.now()">Hard Refresh Current Page</button>
+    <button onclick="hardRefreshApp()">Hard Refresh React App</button>
+    
+    <script>
+        function hardRefreshApp() {
+            fetch('http://localhost:5178', { cache: 'no-store' }).then(() => {
+                window.location.href = 'http://localhost:5178?v=' + Date.now();
+            });
+        }
+    </script>
+</body>
+</html>
